@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GastroTema Akademi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bordo: #6B0F1A;
+            --bordo-dark: #4A0A12;
+            --gold: #D4AF37;
+            --cream: #FAF9F6;
+            --dark: #222222;
+            --gray: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            background-color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Estetik Geçiş Animasyonları (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hamburger Menu */
+        .menu-btn {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            z-index: 1000;
+            cursor: pointer;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .menu-btn:hover {
+            background: var(--bordo);
+            color: white;
+        }
+
+        .menu-btn i {
+            font-size: 24px;
+            color: var(--bordo);
+        }
+        
+        .menu-btn:hover i {
+            color: white;
+        }
+
+        .overlay-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(107, 15, 26, 0.98);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+        }
+
+        .overlay-menu.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .overlay-menu a {
+            color: var(--cream);
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-decoration: none;
+            margin: 15px 0;
+            transition: color 0.3s;
+        }
+
+        .overlay-menu a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=1920') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--cream);
+            padding: 20px;
+        }
+
+        .hero-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Section Global */
+        section {
+            padding: 100px 10%;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--bordo);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            display: block;
+            margin: 15px auto 0;
+        }
+
+        /* Hakkımızda / Biz Kimiz */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow: -20px 20px 0px var(--bordo);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--bordo);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: var(--gray);
+            text-align: justify;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .feature-list i {
+            color: var(--gold);
+            margin-right: 15px;
+        }
+
+        /* Sistemimiz */
+        .bg-bordo {
+            background-color: var(--bordo);
+            color: var(--cream);
+        }
+
+        .bg-bordo .section-title {
+            color: var(--cream);
+        }
+
+        .system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .system-card {
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 40px 20px;
+            border-radius: 5px;
+            transition: transform 0.3s;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .system-card:hover {
+            transform: translateY(-10px);
+            background: var(--bordo-dark);
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        /* Aylık Etkinlikler - Fotoğraflı Yapı */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .concept-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .concept-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .concept-content {
+            padding: 30px;
+        }
+
+        .event-month {
+            font-size: 1.5rem;
+            color: var(--bordo);
+            font-family: 'Playfair Display', serif;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .event-status {
+            display: inline-block;
+            background: var(--gold);
+            color: white;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Workshoplar */
+        .workshop-box {
+            background: white;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--bordo);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .event-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .workshop-date {
+            font-weight: 600;
+            color: var(--bordo);
+            width: 100px;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .surprise-workshop {
+            background: linear-gradient(45deg, var(--bordo), var(--bordo-dark));
+            color: var(--gold);
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(107, 15, 26, 0.3);
+            font-size: 1.2rem;
+        }
+
+        /* Sürpriz Konuklar Banner */
+        .guest-banner {
+            background: linear-gradient(rgba(107, 15, 26, 0.8), rgba(107, 15, 26, 0.8)), url('https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&q=80&w=1920') center/cover fixed;
+            text-align: center;
+            color: white;
+            padding: 120px 20px;
+        }
+
+        .guest-banner h2 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* Rezervasyon & Harita */
+        .reservation-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin: 0 10%;
+            transform: translateY(-50px);
+            z-index: 10;
+            position: relative;
+        }
+
+        .form-container {
+            padding: 60px;
+        }
+
+        .form-container h2 {
+            font-size: 2.5rem;
+            color: var(--bordo);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+        }
+
+        .submit-btn {
+            background: var(--bordo);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-family: 'Playfair Display', serif;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            min-height: 400px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        @media(max-width: 900px) {
+            .about-grid, .reservation-section {
+                grid-template-columns: 1fr;
+            }
+            .reservation-section {
+                margin: 50px 5%;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="overlay-menu" id="overlayMenu">
+        <a href="#hero" onclick="toggleMenu()">Ana Sayfa</a>
+        <a href="#hakkimizda" onclick="toggleMenu()">Hakkımızda</a>
+        <a href="#sistemimiz" onclick="toggleMenu()">Sistemimiz</a>
+        <a href="#etkinlikler" onclick="toggleMenu()">Eğitimler & Workshoplar</a>
+        <a href="#rezervasyon" onclick="toggleMenu()">Rezervasyon</a>
+    </div>
+
+    <section class="hero" id="hero">
+        <div class="hero-logo-text reveal">GastroTema</div>
+        <h1 class="reveal">Mutfakta Sanat Başlıyor</h1>
+        <p class="reveal">Vizyoner Şeflerin Okulu</p>
+    </section>
+
+    <section id="hakkimizda">
+        <h2 class="section-title reveal">Biz Kimiz?</h2>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <h3>Vizyoner Şeflerin Okulu</h3>
+                <p>GastroTema Akademi, sadece yemek pişirmeyi değil, yemeğin hikayesini, kimyasını ve sunum sanatını öğreten butik bir eğitim merkezidir. Standart müfredatların dışına çıkarak, her ay değişen global konseptlerle öğrencilerine 360 derece gastronomi deneyimi sunar.</p>
+                <p>Amacımız; disiplinli, konsept odaklı ve sürdürülebilir bir öğrenme süreci oluşturmaktır.</p>
+                
+                <h3 style="margin-top: 30px; font-size: 1.5rem;">Çünkü biz inanıyoruz: Bir ay, bir tema ve bir sürü şef...</h3>
+                <p>Bir ay, bir tema ve bir sürü şef ile mutfaktaki sınırları kaldırıyor, her ay yepyeni bir kültürü ve tekniği mutfağımıza taşıyoruz.</p>
+
+                <h3 style="margin-top: 30px; font-size: 1.5rem;">Akademi Anlayışımız</h3>
+                <p>Bu akademi sadece tarif ezberlenen bir yer değil. Biz burada reçete değil, bakış açısı geliştiriyoruz. Bu akademi yalnızca görsel estetikten ibaret değil; estetik bizim için anlamla birlikte var.</p>
+
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> %100 Uygulamalı Eğitim</li>
+                    <li><i class="fas fa-star"></i> Sektör Lideri Eğitmenler</li>
+                    <li><i class="fas fa-flask"></i> Modern Ekipman ve Laboratuvarlar</li>
+                </ul>
+            </div>
+            <div class="reveal">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&q=80&w=800" alt="Profesyonel Şef Tabaklama" class="about-img">
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-bordo" id="sistemimiz">
+        <h2 class="section-title reveal">Sistemimiz</h2>
+        <p class="reveal" style="text-align: center; margin-bottom: 50px; font-size: 1.1rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <strong>4 Haftalık Döngü:</strong> Her ay seçilen konsept 4 aşamalı bir sistemle derinlemesine işlenir.
+        </p>
+        <div class="system-grid">
+            <div class="system-card reveal">
+                <div class="step-number">01</div>
+                <h4>Teori & Tarihçe</h4>
+                <p>Ayın konseptinin kökenlerini ve kültürel etkilerini akademik düzeyde inceliyoruz.</p>
+            </div>
+            <div class="system-card reveal">
+                <div class="step-number">02</div>
+                <h4>Teknik & Hazırlık</h4>
+                <p>Bıçak kullanımı, pişirme dereceleri ve o aya özel teknik çalışmaları.</p>
+            </div>
+            <div class="system-card reveal">
+                <div class="step-number">03</div>
+                <h4>Yoğun Uygulama</h4>
+                <p>Bireysel istasyonlarda reçetelerin hayata geçirilmesi. Hata yapma ve öğrenme haftası.</p>
+            </div>
+            <div class="system-card reveal">
+                <div class="step-number">04</div>
+                <h4>Menü & Sunum</h4>
+                <p>Öğrencilerin kendi imza tabaklarını tasarlayıp sunduğu final haftası.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: var(--cream);" id="etkinlikler">
+        <h2 class="section-title reveal">Aylık Konsept Eğitimleri</h2>
+        
+        <div class="concept-grid">
+            <div class="concept-card reveal">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=80&w=600" alt="Toskana Mutfağı" class="concept-img">
+                <div class="concept-content">
+                    <span class="event-month">MART</span>
+                    <div class="event-status" style="background: var(--bordo);">BAŞLADI</div>
+                    <h4>Toskana'nın Sırları</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem; margin-top: 10px;">Taze makarna yapımı, trüf mantarı avı ve geleneksel İtalyan sosları ile gerçek bir Toskana deneyimi.</p>
+                </div>
+            </div>
+
+            <div class="concept-card reveal">
+                <img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?auto=format&fit=crop&q=80&w=600" alt="Modernist Mutfak" class="concept-img">
+                <div class="concept-content">
+                    <span class="event-month">NİSAN</span>
+                    <h4>Modernist Mutfak</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem; margin-top: 10px;">Moleküler teknikler, yenilikçi dokular ve avangart sunum sanatıyla sınırları zorlayın.</p>
+                </div>
+            </div>
+
+            <div class="concept-card reveal">
+                <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&q=80&w=600" alt="Sushi Yapımı" class="concept-img">
+                <div class="concept-content">
+                    <span class="event-month">MAYIS</span>
+                    <h4>Zen ve Sushi</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem; margin-top: 10px;">Kusursuz bıçak teknikleri, taze deniz ürünleri seçimi ve geleneksel sushi sarma sanatı.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title reveal" style="margin-top: 100px;">Workshop Takvimi</h2>
+        <div class="workshop-box reveal">
+            <h3 style="font-size: 1.8rem; color: var(--bordo); margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px;">
+                Mart Ayı Programı
+                <span class="event-status" style="float:right; margin-top: 5px; background: var(--dark);">YAKINDA BAŞLIYOR</span>
+            </h3>
+            
+            <div class="event-item">
+                <span class="workshop-date">16 Mart</span> <span>Artisan Pasta: Taze Makarna ve Sos Teknikleri</span>
+            </div>
+            <div class="event-item">
+                <span class="workshop-date">18 Mart</span> <span>İtalyan Peynirleri ve Gastronomide Kullanımı</span>
+            </div>
+            <div class="event-item">
+                <span class="workshop-date">20 Mart</span> <span>Fine Dining Plating: Profesyonel Tabak Sunumu</span>
+            </div>
+            
+            <div class="surprise-workshop reveal">
+                <i class="fas fa-star" style="margin-right: 10px;"></i> 21 Mart - Sürpriz Workshop <i class="fas fa-star" style="margin-left: 10px;"></i>
+            </div>
+
+            <div class="event-item">
+                <span class="workshop-date">23 Mart</span> <span>Avrupa Pastacılığı: Modern Tatlı Teknikleri</span>
+            </div>
+            <div class="event-item">
+                <span class="workshop-date">25 Mart</span> <span>Lezzet Dengesi: Sos ve Aromatik Teknikler</span>
+            </div>
+
+            <div class="surprise-workshop reveal">
+                <i class="fas fa-star" style="margin-right: 10px;"></i> 26 Mart - Sürpriz Workshop <i class="fas fa-star" style="margin-left: 10px;"></i>
+            </div>
+
+            <div class="event-item" style="border-bottom: none;">
+                <span class="workshop-date">27 Mart</span> <span>Modern Gastronomi: Yaratıcı Tabak Tasarımı</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="guest-banner reveal">
+        <h2>Sürpriz Konuklar & Michelin Yıldızlı Şefler</h2>
+        <p>Her ayın belirli günlerinde, sektörün önde gelen isimleri mutfağımıza misafir oluyor. İlham verici hikayeler, imza reçeteler ve özel masterclass deneyimleri GastroTema'da seni bekliyor.</p>
+    </section>
+
+    <div style="background-color: var(--cream); padding-bottom: 50px;" id="rezervasyon">
+        <div class="reservation-section reveal">
+            <div class="form-container">
+                <h2>Akademiye Katıl</h2>
+                <form>
+                    <div class="input-group">
+                        <label>Adınız Soyadınız</label>
+                        <input type="text" placeholder="Adınız Soyadınız" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Telefon Numaranız</label>
+                        <input type="tel" placeholder="+90 (5__) ___ __ __" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Katılmak İstediğiniz Program</label>
+                        <select required>
+                            <option value="">Seçiniz...</option>
+                            <option value="mart">Aylık Eğitim: Mart (Toskana'nın Sırları)</option>
+                            <option value="nisan">Aylık Eğitim: Nisan (Modernist Mutfak)</option>
+                            <option value="workshop">Günlük Workshoplar</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">ÖN REZERVASYON OLUŞTUR</button>
+                </form>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3061.3524671408383!2d32.8557373153723!3d39.88880097942971!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d34f0e2195f00b%3A0xc665b16fb7ba904!2s%C3%87ankaya%2C%20Ankara!5e0!3m2!1str!2str!4v1683050000000!5m2!1str!2str" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 GastroTema Akademi. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        // Menü Aç/Kapat
+        function toggleMenu() {
+            const menu = document.getElementById('overlayMenu');
+            menu.classList.toggle('active');
+            
+            const icon = document.querySelector('.menu-btn i');
+            if(menu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        // Aşağı Kaydırdıkça Çıkan Animasyon (Scroll Reveal)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        // Sayfa kaydırıldığında ve yüklendiğinde kontrol et
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
